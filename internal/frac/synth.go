@@ -47,7 +47,9 @@ func Synthesize(opt SynthOptions) (*Series, error) {
 	rng := rand.New(rand.NewSource(opt.Seed))
 	switch opt.Kind {
 	case SynthWhiteFreq:
-		return synthWhiteFreq(opt, rng), nil
+		s := synthWhiteFreq(opt, rng)
+		sealSynthPipe(s)
+		return s, nil
 	case SynthWhitePhase:
 		return synthWhitePhase(opt, rng), nil
 	case SynthRandomWalk:
