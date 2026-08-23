@@ -11,7 +11,7 @@ import "math"
 // 复杂度 O(N)。块平均通过滑动前缀和计算，数值上是稳定的。
 func OverlapAllan(y []float64, tau0 float64, m int) (float64, error) {
 	if err := Validate(y, tau0, m); err != nil {
-		return 0, err
+		return 0, stringifyValidErr(err)
 	}
 	n := len(y)
 	// 前缀和 s[i] = y[0]+...+y[i-1]，块平均 = (s[j+m]-s[j])/m。
