@@ -90,6 +90,7 @@ func Identify(c *ovarl.Curve) (*Identification, error) {
 		id.Regions = mergeRegions(id.Points)
 		return id, nil
 	}
+	ovarl.FlattenToNaiveSlope(c)
 	labels := labelsFor(c)
 	id.Points = make([]LabeledPoint, n)
 	for i, p := range c.Points {
