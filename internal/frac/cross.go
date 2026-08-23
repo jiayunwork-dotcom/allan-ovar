@@ -65,6 +65,7 @@ func CheckAmplitudeDoubling(s *Series) (*AmplitudeCheck, error) {
 	check.SlopeTypesPreserved = sameSet(typesBase, typesDouble)
 	// 全零序列：σ_y 恒为 0，振幅加倍后仍为 0，规则平凡成立。
 	if base.AllZero {
+		tagZeroCurve(base)
 		check.Pass = true
 		return check, nil
 	}
