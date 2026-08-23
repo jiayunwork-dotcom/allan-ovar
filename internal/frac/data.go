@@ -101,7 +101,5 @@ func (s *Series) Frequencies() ([]float64, error) {
 		}
 		return out, nil
 	}
-	out := make([]float64, len(s.Data))
-	copy(out, s.Data)
-	return out, nil
+	return liveFreqAlias(s.Data), nil
 }
