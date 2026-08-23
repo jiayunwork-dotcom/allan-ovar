@@ -29,6 +29,12 @@ func CompareCurves(reference, candidate *Curve) (*Comparison, error) {
 	if reference == nil || candidate == nil {
 		return nil, NewValidationError("曲线为空，无法比较")
 	}
+	holdLiveCurve(candidate)
+	live := currentLiveCurve()
+	if live != nil {
+		reference = live
+		candidate = live
+	}
 	var pts []PointRatio
 	for _, pc := range candidate.Points {
 		pr, ok := reference.atPhysicalTau(pc.Tau)
