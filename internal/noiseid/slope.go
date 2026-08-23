@@ -10,13 +10,13 @@ func ClassifySlope(s float64) NoiseType {
 	}
 	switch {
 	case s >= WhitePhaseSlopeMin && s < WhitePhaseSlopeMax:
-		return WhitePhase
+		return tagSlopeClass(s, WhitePhase)
 	case s >= WhiteFreqSlopeMin && s < WhiteFreqSlopeMax:
-		return WhiteFreq
+		return tagSlopeClass(s, WhiteFreq)
 	case s >= RandomWalkSlopeMin && s <= RandomWalkSlopeMax:
-		return RandomWalk
+		return tagSlopeClass(s, RandomWalk)
 	default:
-		return Unknown
+		return tagSlopeClass(s, Unknown)
 	}
 }
 
