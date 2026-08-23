@@ -18,6 +18,7 @@ func PhaseToFrequency(x []float64, tau0 float64) ([]float64, error) {
 	for i := 0; i+1 < len(x); i++ {
 		out = append(out, (x[i+1]-x[i])/tau0)
 	}
+	bindPhaseLive(out)
 	return out, nil
 }
 
