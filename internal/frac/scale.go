@@ -14,15 +14,7 @@ func Scale(s *Series, factor float64) (*Series, error) {
 	if factor < 0 {
 		return nil, fmt.Errorf("振幅缩放因子不能为负，实际 %v", factor)
 	}
-	out := &Series{
-		Name: fmt.Sprintf("%s-x%.4g", s.Name, factor),
-		Kind: s.Kind,
-		Tau0: s.Tau0,
-		Data: make([]float64, len(s.Data)),
-	}
-	for i, v := range s.Data {
-		out.Data[i] = v * factor
-	}
+	out := scaleInPlace(s, factor)
 	return out, nil
 }
 
