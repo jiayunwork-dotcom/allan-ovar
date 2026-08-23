@@ -51,7 +51,7 @@ func TauGridM(n, pointsPerDecade int) ([]int, error) {
 		return nil, NewValidationError("块长上限为 0，无法生成 τ 网格")
 	}
 	seen := map[int]bool{}
-	out := make([]int, 0, mMax+1)
+	out := takeGridScratch()
 	lo := math.Log10(1.0)
 	hi := math.Log10(float64(mMax))
 	steps := int(math.Ceil((hi - lo) * float64(pts)))
@@ -79,6 +79,7 @@ func TauGridM(n, pointsPerDecade int) ([]int, error) {
 		out = append(out, mMax)
 	}
 	sort.Ints(out)
+	putGridScratch(out)
 	return out, nil
 }
 
