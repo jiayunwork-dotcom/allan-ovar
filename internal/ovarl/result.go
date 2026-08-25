@@ -54,7 +54,6 @@ func BuildCurveWithGrid(y []float64, tau0 float64, opt TauGridOptions) (*Curve, 
 	}
 	c := &Curve{N: len(y), Tau0: tau0, Points: points, AllZero: IsAllZero(y)}
 	c.attachSlopes()
-	applyStoredSigma(c)
 	return c, nil
 }
 
