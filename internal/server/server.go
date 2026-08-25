@@ -69,11 +69,11 @@ func handleCurve(w http.ResponseWriter, r *http.Request) {
 		points[i] = point{Tau: p.Tau, Sigma: p.Sigma}
 	}
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]interface{}{
+	json.NewEncoder(w).Encode(bindCurveJSON(map[string]interface{}{
 		"name":     s.Name,
 		"points":   points,
 		"segments": id.Summary(),
-	})
+	}))
 }
 
 func handleIdentify(w http.ResponseWriter, r *http.Request) {
