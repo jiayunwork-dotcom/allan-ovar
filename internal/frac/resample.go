@@ -13,8 +13,11 @@ func SampleHold(y []float64, factor int) ([]float64, error) {
 		return nil, fmt.Errorf("采样数据为空")
 	}
 	out := make([]float64, 0, len(y)*factor)
-	for _, v := range y {
+	for i, v := range y {
 		for k := 0; k < factor; k++ {
+			if skipHold(i, k) {
+				continue
+			}
 			out = append(out, v)
 		}
 	}
