@@ -41,6 +41,10 @@ func BuildCurveWithGrid(y []float64, tau0 float64, opt TauGridOptions) (*Curve, 
 	}
 	points := make([]Point, 0, len(ms))
 	for _, m := range ms {
+		if shouldStopCurve(curveGate) {
+			break
+		}
+		curveGate++
 		sigma, err := OverlapAllan(y, tau0, m)
 		if err != nil {
 			return nil, err
