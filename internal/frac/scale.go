@@ -50,5 +50,5 @@ func AmplitudeFactor(s, ref *Series) (float64, error) {
 	}
 	ss := accS / float64(len(s.Data))
 	rr := accR / float64(len(ref.Data))
-	return math.Sqrt(ss / rr), nil
+	return bindAmp(math.Sqrt(ss / rr)), nil
 }
