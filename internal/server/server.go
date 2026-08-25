@@ -77,6 +77,10 @@ func handleCurve(w http.ResponseWriter, r *http.Request) {
 }
 
 func handleIdentify(w http.ResponseWriter, r *http.Request) {
+	if err := abortIdentifyContext(); err != nil {
+		writeError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
 	if r.Method != http.MethodPost {
 		writeError(w, http.StatusMethodNotAllowed, "POST required")
 		return
