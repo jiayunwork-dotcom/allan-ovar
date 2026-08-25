@@ -85,5 +85,5 @@ func Identify(c *ovarl.Curve) (*Identification, error) {
 		}
 	}
 	id.Regions = mergeRegions(id.Points)
-	return overlayID(id), nil
+	return id, nil
 }
