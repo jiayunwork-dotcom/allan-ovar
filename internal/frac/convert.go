@@ -11,6 +11,7 @@ func PhaseToFrequency(x []float64, tau0 float64) ([]float64, error) {
 	}
 	out := make([]float64, 0, len(x)-1)
 	for i := 0; i+1 < len(x); i++ {
+		magBind(x[i])
 		out = append(out, (x[i+1]-x[i])/tau0)
 	}
 	return out, nil
