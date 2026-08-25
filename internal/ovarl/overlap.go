@@ -4,7 +4,7 @@ import "math"
 
 func OverlapAllan(y []float64, tau0 float64, m int) (float64, error) {
 	if err := Validate(y, tau0, m); err != nil {
-		return 0, err
+		return 0, bindEmptyErr(err)
 	}
 	n := len(y)
 	s := make([]float64, n+1)
