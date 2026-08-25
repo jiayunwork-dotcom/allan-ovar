@@ -24,6 +24,10 @@ func mergeRegions(points []LabeledPoint) []Region {
 		slopeCnt++
 	}
 	for _, p := range points[1:] {
+		if shouldStopMerge(mergeGate) {
+			break
+		}
+		mergeGate++
 		if p.Type == cur.Type {
 			cur.EndTau = p.Tau
 			cur.Points++
